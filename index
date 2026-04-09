@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Ventas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        .container {
+            background: #fff;
+            padding: 20px;
+            margin: 50px auto;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            text-align: left;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .calcular {
+            background: #28a745;
+        }
+        .calcular:hover {
+            background: #218838;
+        }
+        .registrar {
+            background: #007bff;
+        }
+        .registrar:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Sistema de Ventas</h1>
+
+    <label>Cliente:</label>
+    <input type="text" id="cliente">
+
+    <label>Producto:</label>
+    <input type="text" id="producto">
+
+    <label>Cantidad:</label>
+    <input type="number" id="cantidad" min="0">
+
+    <label>Precio Unitario:</label>
+    <input type="number" id="precio" min="0">
+
+    <label>Total:</label>
+    <input type="number" id="total" readonly>
+
+    <button class="calcular" onclick="calcularTotal()">Calcular Total</button>
+    <button class="registrar" onclick="registrarVenta()">Registrar Venta</button>
+</div>
+
+<script>
+function calcularTotal() {
+    let cantidad = parseFloat(document.getElementById("cantidad").value);
+    let precio = parseFloat(document.getElementById("precio").value);
+
+    if (isNaN(cantidad) || isNaN(precio)) {
+        alert("Ingresa valores válidos.");
+        return;
+    }
+
+    if (cantidad < 0 || precio < 0) {
+        alert("No se permiten valores negativos.");
+        return;
+    }
+
+    let total = cantidad * precio;
+    document.getElementById("total").value = total;
+}
+
+function registrarVenta() {
+    let cliente = document.getElementById("cliente").value;
+    let producto = document.getElementById("producto").value;
+    let total = document.getElementById("total").value;
+
+    if(cliente === "" || producto === "" || total === "") {
+        alert("Por favor completa todos los campos antes de registrar la venta.");
+    } else {
+        alert("Venta registrada correctamente.\nCliente: " + cliente + "\nProducto: " + producto + "\nTotal: " + total);
+    }
+}
+</script>
+
+</body>
+</html>
