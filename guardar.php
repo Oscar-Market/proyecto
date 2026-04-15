@@ -1,5 +1,5 @@
 <?php
-$conexion = new mysqli("localhost", "root", "", "ventas_db");
+$conexion = new mysqli("localhost", "root", "", "practica");
 
 if ($conexion->connect_error) {
     die("Error de conexión");
